@@ -1,0 +1,14 @@
+{
+  "name": "marked-0-8-2-xss-sample",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reflected-XSS-via-markdown sample on marked@0.8.2 (SAST comparison fixture)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "marked": "0.8.2"
+  }
+}

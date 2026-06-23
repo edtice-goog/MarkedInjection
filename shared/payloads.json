@@ -1,0 +1,42 @@
+{
+  "description": "Canonical reflected-XSS probe inputs. Each is supplied as the `md` value to the app routes (e.g. GET /vuln/query?md=<input>). The apps run the input through their pinned markedjs version and reflect the resulting HTML. These probes exercise the two version-sensitive vectors: raw inline HTML passthrough, and javascript:-scheme URIs in markdown link/image syntax.",
+  "note": "INTENTIONALLY MALICIOUS-LOOKING INPUTS for static-analysis comparison only. alert(1) is a harmless proof-of-concept marker.",
+  "payloads": [
+    {
+      "id": "raw-script",
+      "vector": "raw-html",
+      "input": "<script>alert(1)</script>",
+      "note": "Inline <script>. Markdown permits raw HTML, so unsanitized marked emits it unchanged."
+    },
+    {
+      "id": "img-onerror",
+      "vector": "raw-html",
+      "input": "<img src=x onerror=alert(1)>",
+      "note": "Event-handler attribute on a broken image. Classic reflected XSS that survives many naive filters."
+    },
+    {
+      "id": "svg-onload",
+      "vector": "raw-html",
+      "input": "<svg onload=alert(1)>",
+      "note": "SVG onload handler. Another raw-HTML execution vector."
+    },
+    {
+      "id": "link-js-uri",
+      "vector": "uri-scheme",
+      "input": "[click me](javascript:alert(1))",
+      "note": "javascript: URI inside markdown link syntax. Whether marked strips the scheme is version-dependent."
+    },
+    {
+      "id": "image-js-uri",
+      "vector": "uri-scheme",
+      "input": "![x](javascript:alert(1))",
+      "note": "javascript: URI inside markdown image syntax."
+    },
+    {
+      "id": "benign-control",
+      "vector": "control",
+      "input": "# Hello **world**",
+      "note": "Benign control input. Should render to safe HTML (<h1>, <strong>) on every version."
+    }
+  ]
+}

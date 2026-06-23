@@ -1,0 +1,16 @@
+{
+  "name": "marked-4-3-0-xss-sample",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reflected-XSS-via-markdown sample on marked@4.3.0 (SAST comparison fixture)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "marked": "4.3.0",
+    "dompurify": "^3.0.0",
+    "jsdom": "^24.0.0"
+  }
+}

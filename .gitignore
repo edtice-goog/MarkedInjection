@@ -1,0 +1,13 @@
+# Dependencies (versions are pinned in each app's package.json)
+node_modules/
+
+# Local server logs / scratch
+_server.log
+_server.log.err
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
